@@ -1,0 +1,4 @@
+Date and Time,Reason,Waste Quantity,Loss,Responsible Person,Ingredient Article Code,Unit Price
+2026-03-02 10:00,Expired,4,10,Ivan Petrov,M001,2.5
+2026-03-03 12:30,KitchenError,2,8,Ivan Petrov,V001,4
+2026-04-01 09:15,StorageDamage,1.5,18,Maria Ivanova,M002,12

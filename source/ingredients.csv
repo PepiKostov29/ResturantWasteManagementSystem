@@ -1,0 +1,4 @@
+Article Code,Name,Stock Quantity,Unit,Purchase Price,Delivery Date,Expiration Date,Category
+M001,Milk,6,L,2.5,2026-03-01,2026-03-10,Dairy
+V001,Tomatoes,6.5,kg,4,2026-03-01,2026-03-05,Vegetables
+M002,Cheese,3.5,kg,12,2026-03-01,2026-03-20,Dairy

@@ -1,0 +1,142 @@
+digraph RestaurantWasteSystem {
+
+    graph [rankdir=TB, fontname="DejaVu Sans", fontsize=16, labelloc=t,
+           label="UML клас диаграма - Система за управление на фира и брак в ресторант",
+           nodesep=0.7, ranksep=1.1, pad=0.4, splines=true];
+    node  [shape=record, fontname="DejaVu Sans", fontsize=10, style=filled, fillcolor="#FFFFFF"];
+    edge  [fontname="DejaVu Sans", fontsize=9];
+
+
+    WasteManager [fillcolor="#E8F1FB", label="{WasteManager|\
+- wasteRecords : vector\<WasteRecord\>\l\
+- storage : vector\<Ingredient\>\l\
+- totalLoss : double\l|\
++ WasteManager()\l\
++ WasteManager(initialStorage : vector\<Ingredient\>,\l\
+initialRecords : vector\<WasteRecord\>)\l\
++ getTotalLoss() : double\l\
++ getStorage() : vector\<Ingredient\>\l\
++ getWasteRecords() : vector\<WasteRecord\>\l\
++ addIngredient(ingredient : Ingredient) : void\l\
++ addWasteRecord(record : WasteRecord) : void\l\
++ findIngredientByArticleCode(articleCode : string) : Ingredient*\l\
++ registerWaste(dateAndTime : string, reason : WasteReason,\l\
+wasteQuantity : double, responsiblePerson : string,\l\
+ingredientArticleCode : string) : void\l\
++ operator+=(record : WasteRecord) : WasteManager\l\
++ getLossesByReason() : map\<string, double\>\l\
++ getLossesByCategory() : map\<string, double\>\l\
++ getLossesForPeriod(startDate : string, endDate : string) : double\l\
++ printLossesByReason() : void\l\
++ printLossesByCategory() : void\l\
++ printExpiringIngredients(currentDate : string, hours : int) : void\l\
++ printExpiredIngredients(currentDate : string) : void\l\
++ parseWasteReason(reasonStr : string) : WasteReason\l\
++ saveToCSV(ingredientsFile : string, wasteFile : string) : void\l\
++ loadFromCSV(ingredientsFile : string, wasteFile : string) : void\l\
+}"];
+
+    Ingredient [fillcolor="#EAF6EA", label="{Ingredient|\
+- articleCode : string\l\
+- name : string\l\
+- unit : string\l\
+- deliveryDate : string\l\
+- expirationDate : string\l\
+- category : string\l\
+- stockQuantity : double\l\
+- purchasePrice : double\l|\
++ Ingredient()\l\
++ Ingredient(articleCode : string, name : string,\l\
+stockQuantity : double, unit : string,\l\
+purchasePrice : double, deliveryDate : string,\l\
+expirationDate : string, category : string)\l\
++ getArticleCode() : string\l\
++ getName() : string\l\
++ getStockQuantity() : double\l\
++ getUnit() : string\l\
++ getPurchasePrice() : double\l\
++ getDeliveryDate() : string\l\
++ getExpirationDate() : string\l\
++ getCategory() : string\l\
++ setArticleCode(aC : string) : void\l\
++ setName(n : string) : void\l\
++ setStockQuantity(sQ : double) : void\l\
++ setUnit(u : string) : void\l\
++ setPurchasePrice(pP : double) : void\l\
++ setDeliveryDate(dD : string) : void\l\
++ setExpirationDate(eD : string) : void\l\
++ setCategory(c : string) : void\l\
++ reduceStock(quantity : double) : void\l\
++ isExpired(currentDateTime : string) : bool\l\
++ isExpiringWithin(currentDateTime : string, hours : int) : bool\l\
+}"];
+
+    WasteRecord [fillcolor="#FFF4E0", label="{WasteRecord|\
+- dateAndTime : string\l\
+- responsiblePerson : string\l\
+- ingredientArticleCode : string\l\
+- wasteQuantity : double\l\
+- loss : double\l\
+- unitPrice : double\l\
+- reason : WasteReason\l|\
++ WasteRecord()\l\
++ WasteRecord(dateAndTime : string, reason : WasteReason,\l\
+wasteQuantity : double, responsiblePerson : string,\l\
+unitPrice : double, ingredientArticleCode : string)\l\
++ getDateAndTime() : string\l\
++ getReason() : string\l\
++ getWasteQuantity() : double\l\
++ getLoss() : double\l\
++ getUnitPrice() : double\l\
++ getResponsiblePerson() : string\l\
++ getIngredientArticleCode() : string\l\
++ setDateAndTime(dT : string) : void\l\
++ setReason(r : WasteReason) : void\l\
++ setWasteQuantity(wQ : double) : void\l\
++ setUnitPrice(uP : double) : void\l\
++ setResponsiblePerson(rP : string) : void\l\
++ setIngredientArticleCode(iAC : string) : void\l\
++ «friend» operator\<\<(os : ostream, record : WasteRecord) : ostream\l\
+}"];
+
+    WasteReason [fillcolor="#FDEBEB", label="{«enumeration»\nWasteReason|\
+Expired\l\
+StorageDamage\l\
+KitchenError\l\
+BrokenEquipment\l\
+}"];
+
+    SystemException [fillcolor="#F3EAF8", label="{SystemException|\
+- message_ : string\l|\
++ SystemException(message : string)\l\
++ what() : const char*\l\
+}"];
+
+    StdException [fillcolor="#F2F2F2", label="{«std»\nexception|\
++ what() : const char*\l\
+}"];
+
+
+    WasteManager -> WasteRecord [dir=both, arrowtail=diamond, arrowhead=vee,
+                                 taillabel="1", headlabel="0..*", labeldistance=2.2,
+                                 label="  wasteRecords  "];
+    WasteManager -> Ingredient  [dir=both, arrowtail=diamond, arrowhead=vee,
+                                 taillabel="1", headlabel="0..*", labeldistance=2.2,
+                                 label="  storage  "];
+
+    WasteRecord -> Ingredient   [arrowhead=vee, taillabel="0..*", headlabel="1",
+                                 labeldistance=2.5,
+                                 label="  ingredientArticleCode  "];
+
+    WasteRecord -> WasteReason  [arrowhead=vee, headlabel="1", labeldistance=2.2,
+                                 label="  reason  "];
+
+    SystemException -> StdException [arrowhead=empty];
+
+    Ingredient   -> SystemException [style=dashed, arrowhead=vee, color="#777777",
+                                     fontcolor="#777777", label="«throws»"];
+    WasteRecord  -> SystemException [style=dashed, arrowhead=vee, color="#777777",
+                                     fontcolor="#777777", label="«throws»"];
+    WasteManager -> SystemException [style=dashed, arrowhead=vee, color="#777777",
+                                     fontcolor="#777777", label="«throws»", constraint=false];
+}
